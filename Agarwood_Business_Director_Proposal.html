@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agarwood Business — Director Briefing</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #0B0705;
+    --surface:   #160F09;
+    --surface2:  #20150C;
+    --accent:    #D4A24C;
+    --accent2:   #8C6A2B;
+    --text:      #F3EADB;
+    --muted:     #8A7860;
+    --divider:   #2A1D12;
+    --danger:    #E05A5A;
+    --warning:   #D4A035;
+  }
+
+  body {
+    background: radial-gradient(ellipse at 50% 0%, #2A1A0D 0%, #0B0705 60%);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 4rem 3rem;
+    border-bottom: 1px solid var(--divider);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,162,76,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .wordmark {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .confidential-badge {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    border: 1px solid var(--divider);
+    border-radius: 4px;
+    padding: 0.3rem 0.75rem;
+  }
+
+  .cover-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem 0 2rem;
+  }
+
+  .cover-eyebrow {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+
+  .cover-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 2rem;
+    max-width: 700px;
+  }
+
+  .cover-desc {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.8;
+  }
+
+  .cover-bottom {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1.5rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--divider);
+  }
+
+  .cover-meta { }
+  .cover-meta .meta-label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+  .cover-meta .meta-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  /* ── TOC ── */
+  .toc {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .toc-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    font-weight: 500;
+  }
+
+  .toc-list {
+    list-style: none;
+    display: grid;
+    gap: 0;
+  }
+
+  .toc-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .toc-item:last-child { border-bottom: none; }
+
+  .toc-num {
+    font-size: 0.75rem;
+    color: var(--accent);
+    font-weight: 600;
+    width: 28px;
+    flex-shrink: 0;
+  }
+
+  .toc-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    flex: 1;
+    padding-left: 0.5rem;
+  }
+
+  .toc-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* ── SECTIONS ── */
+  .doc-section {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .section-label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 2rem;
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 1.25rem;
+  }
+
+  .lead {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 680px;
+    margin-bottom: 2.5rem;
+  }
+
+  p { color: var(--muted); line-height: 1.8; max-width: 680px; margin-bottom: 1rem; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--divider);
+    border-radius: 14px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card.accent-top::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+  }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .card p { font-size: 0.9rem; margin-bottom: 0; }
+
+  /* ── GRID LAYOUTS ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-top: 2rem; }
+
+  /* ── STAT BLOCKS ── */
+  .stat-block {
+    background: var(--surface);
+    border: 1px solid var(--divider);
+    border-radius: 14px;
+    padding: 1.75rem;
+    text-align: center;
+  }
+
+  .stat-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+
+  .stat-sub {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 0.3rem;
+    opacity: 0.7;
+  }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight {
+    background: linear-gradient(135deg, #160F09, #20150C);
+    border: 1px solid var(--accent2);
+    border-left: 3px solid var(--accent);
+    border-radius: 12px;
+    padding: 1.75rem 2rem;
+    margin-top: 2rem;
+  }
+
+  .highlight p {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.7;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .highlight p em { color: var(--accent); font-style: normal; }
+
+  /* ── PRICING TABLE ── */
+  .pricing-wrap { margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+  .pricing-card {
+    background: var(--surface);
+    border: 1px solid var(--divider);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .pricing-header {
+    padding: 1.5rem 2rem 1.25rem;
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .pricing-type {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .pricing-amount {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .pricing-amount span {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 0;
+  }
+
+  .pricing-body { padding: 1.5rem 2rem; }
+
+  .pricing-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .pricing-item:last-child { border-bottom: none; }
+
+  .pricing-item::before {
+    content: '✓';
+    color: var(--accent);
+    font-size: 0.8rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  /* ── PROOF TABLE ── */
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--divider);
+    border-radius: 14px;
+    padding: 2rem;
+    margin-top: 1.25rem;
+  }
+
+  .project-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+
+  .project-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    border: 1px solid var(--accent2);
+    border-radius: 4px;
+    padding: 0.15rem 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .project-desc { font-size: 0.9rem; margin-bottom: 1rem; }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .stack-tag {
+    font-size: 0.72rem;
+    color: var(--muted);
+    background: var(--surface2);
+    border: 1px solid var(--divider);
+    border-radius: 4px;
+    padding: 0.2rem 0.6rem;
+  }
+
+  /* ── FINANCIAL TABLE ── */
+  .fin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+  }
+
+  .fin-table th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--divider);
+    font-weight: 500;
+  }
+
+  .fin-table th:not(:first-child) { text-align: right; }
+
+  .fin-table td {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--divider);
+    color: var(--muted);
+    vertical-align: top;
+  }
+
+  .fin-table td:not(:first-child) {
+    text-align: right;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .fin-table tr.section-row td {
+    padding-top: 1.5rem;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    border-bottom: none;
+  }
+
+  .fin-table tr.total-row td {
+    border-top: 2px solid var(--divider);
+    border-bottom: none;
+    padding-top: 1rem;
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+  }
+
+  .fin-table tr.total-row td:first-child {
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+  }
+
+  .fin-table tr.profit-row td {
+    color: var(--accent) !important;
+    font-size: 1rem;
+    border-top: 2px solid var(--accent2);
+    border-bottom: none;
+    padding-top: 1rem;
+  }
+
+  .conservative { color: var(--muted) !important; }
+  .optimistic { color: var(--accent) !important; }
+
+  .scenario-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+    margin-bottom: 0;
+  }
+
+  .scenario-label {
+    background: var(--surface);
+    border: 1px solid var(--divider);
+    border-radius: 8px 8px 0 0;
+    padding: 0.75rem 1rem;
+    text-align: center;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+
+  .scenario-label.cons { color: var(--muted); }
+  .scenario-label.opt { color: var(--accent); }
+
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--divider);
+    border-radius: 0 0 14px 14px;
+    overflow: hidden;
+    margin-top: 0;
+  }
+
+  /* ── MRR VISUAL ── */
+  .mrr-section { margin-top: 2.5rem; }
+
+  .mrr-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .mrr-bars {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 4px;
+    align-items: flex-end;
+    height: 100px;
+    margin-bottom: 0.75rem;
+  }
+
+  .bar-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+
+  .bar {
+    width: 100%;
+    border-radius: 3px 3px 0 0;
+    background: linear-gradient(to top, var(--accent2), var(--accent));
+    transition: opacity 0.2s;
+  }
+
+  .bar-month {
+    font-size: 0.6rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* ── OPERATIONS ── */
+  .ops-item {
+    display: flex;
+    gap: 1.25rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--divider);
+    align-items: flex-start;
+  }
+
+  .ops-item:last-child { border-bottom: none; }
+
+  .ops-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--surface2);
+    border: 1px solid var(--divider);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .ops-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+
+  .ops-desc { font-size: 0.85rem; margin: 0; }
+
+  /* ── STRUCTURE ── */
+  .structure-diagram {
+    background: var(--surface);
+    border: 1px solid var(--divider);
+    border-radius: 16px;
+    padding: 2.5rem;
+    margin-top: 2rem;
+    text-align: center;
+  }
+
+  .struct-box {
+    display: inline-block;
+    border: 1px solid var(--divider);
+    border-radius: 10px;
+    padding: 0.75rem 1.5rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .struct-box.parent {
+    background: var(--surface2);
+    color: var(--muted);
+    border-color: var(--divider);
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  .struct-box.child {
+    background: linear-gradient(135deg, #160F09, #20150C);
+    color: var(--accent);
+    border-color: var(--accent2);
+    border-width: 2px;
+  }
+
+  .struct-connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    margin: 0.5rem 0;
+  }
+
+  .struct-line {
+    width: 1px;
+    height: 28px;
+    background: linear-gradient(to bottom, var(--muted), var(--accent));
+  }
+
+  .struct-arrow {
+    color: var(--accent);
+    font-size: 0.8rem;
+    margin-top: -4px;
+  }
+
+  .struct-note {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 0.3rem;
+    letter-spacing: 0.05em;
+  }
+
+  .existing-cos {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .existing-co {
+    border: 1px solid var(--divider);
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+    background: var(--surface2);
+  }
+
+  .existing-co.new-co {
+    border-color: var(--accent2);
+    color: var(--accent);
+  }
+
+  /* ── APPROVAL ── */
+  .approval-box {
+    background: linear-gradient(135deg, #160F09, #20150C);
+    border: 2px solid var(--accent2);
+    border-radius: 16px;
+    padding: 3rem;
+    text-align: center;
+    margin-top: 2rem;
+  }
+
+  .approval-box h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .approval-box p {
+    max-width: 100%;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+  }
+
+  .approval-items {
+    display: grid;
+    gap: 0.75rem;
+    text-align: left;
+    max-width: 480px;
+    margin: 0 auto 2rem;
+  }
+
+  .approval-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+
+  .approval-item::before {
+    content: '→';
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .sig-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 2.5rem;
+    text-align: left;
+  }
+
+  .sig-block { border-top: 1px solid var(--divider); padding-top: 1rem; }
+
+  .sig-role {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+
+  .sig-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+
+  .sig-date {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2.5rem 2rem 3rem;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  footer .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  footer p {
+    font-size: 0.75rem;
+    color: var(--muted);
+    max-width: 100%;
+    text-align: center;
+    margin: 0;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .grid-2, .grid-3, .grid-4, .pricing-wrap, .sig-grid { grid-template-columns: 1fr; }
+    .cover { padding: 2.5rem 1.5rem; }
+    .doc-section { padding: 3.5rem 1.5rem; }
+    .mrr-bars { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-top">
+    <div class="wordmark">Agarwood Business</div>
+    <div class="confidential-badge">Confidential · Working name</div>
+  </div>
+  <div class="cover-main">
+    <div class="cover-eyebrow">Director Briefing · For Information</div>
+    <h1 class="cover-title">Agarwood Business: a live-selling distribution company</h1>
+    <p class="cover-desc">A briefing for the directors of THEONEPERCENT HOLDINGS PTE. LTD. on the agarwood e-commerce company already agreed in principle: what it sells, how orders flow, what it costs to start, and how the supplier trial works.</p>
+  </div>
+  <div class="cover-bottom">
+    <div class="cover-meta"><div class="meta-label">Presented by</div><div class="meta-value">Fathul Iman, CEO</div></div>
+    <div class="cover-meta"><div class="meta-label">Presented to</div><div class="meta-value">Board of Directors</div></div>
+    <div class="cover-meta"><div class="meta-label">Parent Company</div><div class="meta-value">THEONEPERCENT HOLDINGS PTE. LTD.</div></div>
+    <div class="cover-meta"><div class="meta-label">Date</div><div class="meta-value">November 2026</div></div>
+  </div>
+</div>
+
+<div class="toc">
+  <div class="toc-label">Contents</div>
+  <ul class="toc-list">
+    <li class="toc-item"><span class="toc-num">01</span><span class="toc-name">Executive Summary</span><span class="toc-sub">The business in brief</span></li>
+    <li class="toc-item"><span class="toc-num">02</span><span class="toc-name">The Opportunity</span><span class="toc-sub">Customers & market evidence</span></li>
+    <li class="toc-item"><span class="toc-num">03</span><span class="toc-name">Business Model</span><span class="toc-sub">How an order flows</span></li>
+    <li class="toc-item"><span class="toc-num">04</span><span class="toc-name">Supplier & Trial Period</span><span class="toc-sub">Partnership & success measures</span></li>
+    <li class="toc-item"><span class="toc-num">05</span><span class="toc-name">Costs</span><span class="toc-sub">Confirmed and pending</span></li>
+    <li class="toc-item"><span class="toc-num">06</span><span class="toc-name">Operations Plan</span><span class="toc-sub">Lives, fulfilment & billing</span></li>
+    <li class="toc-item"><span class="toc-num">07</span><span class="toc-name">Corporate Structure</span><span class="toc-sub">Position within the group</span></li>
+    <li class="toc-item"><span class="toc-num">08</span><span class="toc-name">Board Briefing</span><span class="toc-sub">Matters noted</span></li>
+  </ul>
+</div>
+
+<section class="doc-section">
+  <div class="section-label">01 · Executive Summary</div>
+  <h2>A distribution business with no inventory</h2>
+  <p class="lead">Agarwood Business sells agarwood to collectors and scent enthusiasts through live selling on TikTok and a Shopify website. It holds no stock: each order goes to a Singapore-based supplier, and the company packs and delivers it.</p>
+  <div class="highlight">
+    <p>The supplier lets us set our own mark-up, so our margin is the selling price <em>less the supplier's cost price</em>. There are no other supplier fees. If the three-month trial goes well, the supplier has agreed to make us the <em>exclusive sole distributor</em> of their agarwood.</p>
+  </div>
+  <div class="grid-3" style="margin-top:2rem;">
+    <div class="stat-block"><div class="stat-value">Zero</div><div class="stat-label">Stock held</div><div class="stat-sub">Supplier-fulfilled model</div></div>
+    <div class="stat-block"><div class="stat-value">3 months</div><div class="stat-label">Supplier trial</div><div class="stat-sub">Leads to exclusive distribution</div></div>
+    <div class="stat-block"><div class="stat-value">SGD 1,188</div><div class="stat-label">Confirmed start-up costs</div><div class="stat-sub">Incorporation + label printer</div></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <div class="section-label">02 · The Opportunity</div>
+  <h2>Collectors who buy for rarity, and buyers who burn it for the scent</h2>
+  <p class="lead">Agarwood (also called oud) is a prized resinous wood. Its buyers are driven by rarity, grade and fragrance, which suits a seller who can show and explain each piece live.</p>
+  <div class="grid-2">
+    <div class="card accent-top">
+      <div class="card-title">Collectors</div>
+      <p>Hobbyists who collect agarwood for its grade, origin and rarity. Wild agarwood, which our supplier carries and which is not found elsewhere, is the draw for this group.</p>
+    </div>
+    <div class="card accent-top">
+      <div class="card-title">Scent enthusiasts</div>
+      <p>Customers who burn agarwood for its fragrance. They return for supplies, and our supplier offers everything needed for agarwood use in one place.</p>
+    </div>
+  </div>
+  <div style="margin-top:2rem;">
+    <div class="section-label" style="margin-bottom:1.25rem;">Market Evidence</div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Live selling is proven in the region</div>
+        <p>Live commerce is the format generating the most sales on TikTok Shop in Southeast Asia, and the region accounts for over 80% of TikTok Shop's global sales.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Agarwood demand is growing</div>
+        <p>Industry reports project the global agarwood essential oil market growing roughly 4–7% a year. Their size estimates vary widely (about US$141M to US$2.9B for 2024), so we treat them as direction, not a forecast.</p>
+      </div>
+    </div>
+    <p style="font-size:0.78rem;margin-top:1rem;opacity:0.7;">Note: market reports cover agarwood oil, not the wood chips and incense this business sells, and we found no published data on agarwood sold through live selling. The supplier trial is the real test of demand. Sources: Contentgrip (2026), Influencer Marketing Hub, Fact.MR, Market Research Future, VPA Research.</p>
+  </div>
+</section>
+
+<section class="doc-section">
+  <div class="section-label">03 · Business Model</div>
+  <h2>How an order flows</h2>
+  <p class="lead">We own the customer relationship and the selling. The supplier owns the product. Every order follows the same five steps.</p>
+  <div style="margin-top:2rem;">
+    <div class="ops-item"><div class="ops-icon">1</div><div><div class="ops-title">Customer orders</div><p class="ops-desc">Through a TikTok live session or the Shopify website, at a price we set.</p></div></div>
+    <div class="ops-item"><div class="ops-icon">2</div><div><div class="ops-title">Order goes to the supplier</div><p class="ops-desc">We hold no stock, so each order is passed straight to the supplier.</p></div></div>
+    <div class="ops-item"><div class="ops-icon">3</div><div><div class="ops-title">Supplier provides the items</div><p class="ops-desc">The supplier hands over the ordered items.</p></div></div>
+    <div class="ops-item"><div class="ops-icon">4</div><div><div class="ops-title">We pack and deliver</div><p class="ops-desc">Packaging, labelling and delivery are done by us, to Singapore customers and, where requested, overseas.</p></div></div>
+    <div class="ops-item"><div class="ops-icon">5</div><div><div class="ops-title">Supplier invoices cost price</div><p class="ops-desc">We pay only the supplier's cost price per order. Our margin is whatever we sold it for above that.</p></div></div>
+  </div>
+  <div class="highlight" style="margin-top:2rem;">
+    <p>Product range and pricing are not shown here. They are being <em>confirmed with the supplier</em> and will be shared with the board once agreed.</p>
+  </div>
+</section>
+
+<section class="doc-section">
+  <div class="section-label">04 · Supplier & Trial Period</div>
+  <h2>A trial with a clear upside</h2>
+  <p class="lead">The supplier is based in Singapore and offers a range that would be hard to assemble elsewhere.</p>
+  <div class="grid-2">
+    <div class="card"><div class="card-title">Wild agarwood</div><p>Stock that cannot be found elsewhere, which gives us something distinctive to sell on live.</p></div>
+    <div class="card"><div class="card-title">One-stop shop</div><p>Everything a customer needs for agarwood use, so the range can widen over time.</p></div>
+    <div class="card"><div class="card-title">Hands-on support</div><p>Lives are hosted from the supplier's office, with a supplier staff member helping throughout lives and other selling.</p></div>
+    <div class="card"><div class="card-title">Compliance</div><p>Regulatory compliance for the product is handled by the supplier. Our role is distribution.</p></div>
+  </div>
+  <div class="grid-2" style="margin-top:2rem;">
+    <div class="stat-block"><div class="stat-value">3 months</div><div class="stat-label">Trial period</div><div class="stat-sub">Measured on operational quality and sales</div></div>
+    <div class="stat-block"><div class="stat-value">Exclusive</div><div class="stat-label">If the trial goes well</div><div class="stat-sub">Sole distributor of the supplier's agarwood</div></div>
+  </div>
+  <p style="font-size:0.78rem;margin-top:1rem;opacity:0.7;">Numerical targets for sales and operational quality will be agreed with the supplier before the trial starts.</p>
+</section>
+
+<section class="doc-section">
+  <div class="section-label">05 · Costs</div>
+  <h2>Low fixed costs, no inventory capital</h2>
+  <p class="lead">Because we hold no stock, the only capital at risk is the fixed set-up cost. Supplier costs arise only when an order is sold.</p>
+  <div class="table-wrap" style="border-radius:14px;">
+    <table class="fin-table">
+      <thead><tr><th>Item</th><th>Type</th><th>Amount (SGD)</th></tr></thead>
+      <tbody>
+        <tr><td>Company incorporation</td><td>One-time</td><td>888</td></tr>
+        <tr><td>Label printer</td><td>One-time</td><td>300</td></tr>
+        <tr class="total-row"><td>Confirmed costs</td><td></td><td>1,188</td></tr>
+        <tr><td>Live-selling staff</td><td>Recurring</td><td>To be confirmed</td></tr>
+        <tr><td>Packaging materials</td><td>Per order</td><td>To be confirmed</td></tr>
+        <tr><td>Live-selling equipment (if needed)</td><td>One-time</td><td>To be confirmed</td></tr>
+        <tr><td>Supplier cost price</td><td>Per order sold</td><td>Cost price only, no other fees</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="highlight" style="margin-top:2rem;">
+    <p>Revenue and profit projections are <em>not included yet</em>. They depend on product pricing still being confirmed with the supplier and will follow once it is.</p>
+  </div>
+</section>
+
+<section class="doc-section">
+  <div class="section-label">06 · Operations Plan</div>
+  <h2>How the company runs day to day</h2>
+  <div style="margin-top:2rem;">
+    <div class="ops-item"><div class="ops-icon">🎥</div><div><div class="ops-title">Live selling</div><p class="ops-desc">TikTok lives are run from the supplier's office with a supplier staff member assisting. Our own staff host the sessions.</p></div></div>
+    <div class="ops-item"><div class="ops-icon">🛒</div><div><div class="ops-title">Sales channels</div><p class="ops-desc">TikTok Live and a Shopify website. Customers are mainly in Singapore, and overseas customers are welcome.</p></div></div>
+    <div class="ops-item"><div class="ops-icon">📦</div><div><div class="ops-title">Fulfilment</div><p class="ops-desc">The company packs and delivers every order, with a label printer for shipping labels.</p></div></div>
+    <div class="ops-item"><div class="ops-icon">🧾</div><div><div class="ops-title">Supplier billing</div><p class="ops-desc">The supplier invoices monthly to start. The cadence may change as sales volume grows.</p></div></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <div class="section-label">07 · Corporate Structure</div>
+  <h2>How the company sits within the group</h2>
+  <p class="lead">Agarwood Business will be a wholly owned Singapore subsidiary of THEONEPERCENT HOLDINGS PTE. LTD. The company name is not yet final.</p>
+  <div class="structure-diagram">
+    <div><div class="struct-box parent">THEONEPERCENT HOLDINGS PTE. LTD.</div><div class="struct-note">Parent · Holding Company</div></div>
+    <div class="struct-connector"><div class="struct-line"></div><div class="struct-arrow">▼</div></div>
+    <div class="existing-cos">
+      <div class="existing-co">Operon Studio</div>
+      <div class="existing-co new-co">Agarwood Business ← Proposed</div>
+      <div class="existing-co">Future Portfolio Co.</div>
+    </div>
+    <div class="struct-note" style="margin-top:1rem;">Wholly Owned Subsidiaries</div>
+  </div>
+  <div class="grid-2" style="margin-top:1.5rem;">
+    <div class="card"><div class="card-title">Shareholding</div><p>100% held by THEONEPERCENT HOLDINGS PTE. LTD. upon incorporation.</p></div>
+    <div class="card"><div class="card-title">Governance</div><p>Reporting to the board follows the holdings group's existing authority matrix. Director appointments to be confirmed.</p></div>
+  </div>
+</section>
+
+<section class="doc-section">
+  <div class="section-label">08 · Board Briefing</div>
+  <h2>What the board is asked to note</h2>
+  <div class="approval-box">
+    <h3>Matters for the Board's Attention</h3>
+    <p>The board has already agreed to this venture. This briefing is for information and sets out the following:</p>
+    <div class="approval-items">
+      <div class="approval-item">Agarwood Business will be incorporated as a wholly owned subsidiary</div>
+      <div class="approval-item">The company will start with a three-month trial with the supplier, with exclusive distribution as the upside</div>
+      <div class="approval-item">Confirmed start-up costs are SGD 888 for incorporation and SGD 300 for a label printer</div>
+      <div class="approval-item">Product pricing, remaining costs and projections will follow once confirmed with the supplier</div>
+    </div>
+    <div class="sig-grid" style="grid-template-columns:1fr;">
+      <div class="sig-block"><div class="sig-role">Presented by · CEO</div><div class="sig-name">Fathul Iman</div><div class="sig-date">November 2026</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Agarwood Business</div>
+  <p>Confidential Director Briefing · THEONEPERCENT HOLDINGS PTE. LTD. · November 2026</p>
+</footer>
+</body>
+</html>
